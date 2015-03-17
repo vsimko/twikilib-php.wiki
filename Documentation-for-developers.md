@@ -30,10 +30,10 @@ phpunit --include-path "$INC" "$FULLPATH/src" tests/
 
 To run tests against the generated PHAR archive:
 ```Bash
-  #!/bin/sh
-  cd path/to/your/twikilib-php
-  FULLPATH=`pwd`
-  phpunit --include-path "phar://$FULLPATH/dist/twikilib-php.phar" tests/
+#!/bin/sh
+cd path/to/your/twikilib-php
+FULLPATH=`pwd`
+phpunit --include-path "phar://$FULLPATH/dist/twikilib-php.phar" tests/
 ```
 
 
