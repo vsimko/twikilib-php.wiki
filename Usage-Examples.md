@@ -1,7 +1,7 @@
 # API initialization
 
 Example `config.ini` file:
-```{ini}
+```ini
 [Config]
   twikiRootDir = /var/www/twiki42
   twikiWebUrl = http://yourhostname.com/twiki
@@ -14,7 +14,7 @@ Example `config.ini` file:
 - [Download the latest version of the library packaged as a PHAR archive](https://github.com/vsimko/twikilib-php/raw/master/dist/twikilib-php.phar).
 
 The API initialization is performed when the PHAR is included.
-```{php}
+```php
 require_once 'path/to/twikilib-php.phar';
 
 use twikilib\core\Config;
@@ -38,7 +38,7 @@ If you put the `twikilib-php.phar` library to your `include_path`, you could cle
           script which generates `dist/twikilib-php.phar`
 
 Now initialize the API using:
-```{php}
+```php
 require_once 'init-twikilib-api.php';
 ```
 
@@ -68,7 +68,7 @@ There are two possibilities.
     regardless of the "published" flag.
 
 ## Handling exceptions in **strict mode**
-```{php}
+```php
 use twikilib\nodes\FormFieldNotPublishedException;
 ...
 $topic = $db->loadTopicByName('SomeTopic');
@@ -81,7 +81,7 @@ try {
 ```
 
 ## Using silent mode
-```{php}
+```php
 $config->pushStrictMode(false);
   $topic = $db->loadTopicByName('SomeTopic');
   $secretBankAccount = $topic->getTopicFormNode()->getFormField('BankAccount');
@@ -98,7 +98,7 @@ the query processing is independent of the TWiki Perl implementation
 and thus parallel execution will be handled by multiple cores.
 
 ## General use of query filters
-```{php}
+```php
 use twikilib\search\MetaSearch;
 ...
 $search = new MetaSearch($config);
@@ -115,7 +115,7 @@ foreach($search->getResults() as $idx => $topicName) {
 
 # Working with groups
 ## Getting all users of a group (transitively)
-```{php}
+```php
 use twikilib\wrap\Group;
 ...
 $topic = $db->loadTopicByName('SomeGroup');
@@ -125,7 +125,7 @@ $groupUsers = $group->getGroupUsers();
 
 # Working with attachments
 ## Searching for topics using attachment comments
-```{php}
+```php
 use twikilib\search\MetaSearch;
 ...
 $search = new MetaSearch($config);
@@ -139,7 +139,7 @@ $results = $search->getResults(); // list of topic names
 This is useful, when we already have an instance of type
 `ITopic` and we are interested only in attachments matching
 a given comment, e.g. logos.
-```{php}
+```php
 $topic = $db->loadTopicByName('SomeProjectTopic');
 $matchingAttachments = $topic->getTopicAttachmentsNode()->getAttachmentsByComment('logo');
 // It is also possible to use other attributes for filtering.
@@ -150,7 +150,7 @@ $matchingAttachments = $topic->getTopicAttachmentsNode()->getAttachmentsByName('
 
 # Cached Images
 ## User's e-mail address as PNG image
-```{php}
+```php
 use twikilib\wrap\UserTopic;
 ...
 $topic = $db->loadTopicByName('SomeUser');
@@ -164,7 +164,7 @@ Sometimes it is necessary to get a thumbnail of an image.
 The API provides mechanism for resizing and caching images.
 Such images are then publicly accessible through a URL.
 
-```{php}
+```php
 use twikilib\core\ResultCache;
 use twikilib\utils\ImageUtils;
 ...
